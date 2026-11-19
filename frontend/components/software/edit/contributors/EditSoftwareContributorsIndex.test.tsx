@@ -242,11 +242,12 @@ describe('frontend/components/software/edit/contributors/index.tsx', () => {
     })
     fireEvent.change(affiliation, {target: {value: newPerson.affiliation}})
 
+    // TODO! remove contact person switch
     // switch is_contact_person
-    const isContact = within(modal).getByRole('switch', {
-      name: modalConfig.is_contact_person.label
-    })
-    fireEvent.click(isContact)
+    // const isContact = within(modal).getByRole('switch', {
+    //   name: modalConfig.is_contact_person.label
+    // })
+    // fireEvent.click(isContact)
 
     const saveBtn = screen.getByRole('button', {
       name: 'Save'
@@ -269,7 +270,8 @@ describe('frontend/components/software/edit/contributors/index.tsx', () => {
           'family_names': newPerson.family_names,
           'given_names': newPerson.given_names,
           'id': memberId,
-          'is_contact_person': true,
+          // TODO! remove contact person switch
+          'is_contact_person': false,
           'orcid': null,
           'position': 1,
           'software': editSoftwareState.id,

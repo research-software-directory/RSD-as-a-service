@@ -17,51 +17,55 @@ import {getPropsFromObject} from '~/utils/getPropsFromObject'
 import {ScreenReaderMessage} from '~/components/a11y/StatusForReaders'
 import useSnackbar from '~/components/snackbar/useSnackbar'
 import useSoftwareContext from '../context/useSoftwareContext'
+import {FormPerson} from '~/components/person/AggregatedPersonModal'
+import {ContactBase} from '../contacts/apiContactInfo'
+import useSoftwareContacts from '../contacts/useSoftwareContacts'
 import {
   getRawContributorsForSoftware, postContributor,
   patchContributor, patchContributorPositions,
   deleteContributorsById
 } from './apiContributors'
-import {FormPerson} from '~/components/person/AggregatedPersonModal'
 
-/**
- * Replace contributor item and reset contact person flag on other items in the list
- * if the contributor is contact person (it can be only ONE contact person in the list).
- * @param contributor
- * @param contributors
- * @returns contributors (updated)
- */
-function resetContactPersons(contributor:Contributor,contributors:Contributor[],token:string){
-  // const resetContactPersons:Contributor[] = []
-  const newList = contributors.map(item=>{
-    // if current contributor
-    if (item.id === contributor.id){
-      // replace item with new contributor data
-      return contributor
-    }else if (item.is_contact_person===true && contributor.is_contact_person===true){
-      // change item value to false because it can only be one contact person
-      item.is_contact_person = false
-      // patch contributor table without waiting for response
-      patchContributor({
-        contributor:{
-          id: item.id ?? '',
-          is_contact_person: item.is_contact_person
-        } as PatchContributor,
-        token
-      })
-      return item
-    } else {
-      return item
-    }
-  })
-  // return updated contributors list
-  return newList
-}
+// TODO! remove contact person flags
+// /**
+//  * Replace contributor item and reset contact person flag on other items in the list
+//  * if the contributor is contact person (it can be only ONE contact person in the list).
+//  * @param contributor
+//  * @param contributors
+//  * @returns contributors (updated)
+//  */
+// function resetContactPersons(contributor:Contributor,contributors:Contributor[],token:string){
+//   // const resetContactPersons:Contributor[] = []
+//   const newList = contributors.map(item=>{
+//     // if current contributor
+//     if (item.id === contributor.id){
+//       // replace item with new contributor data
+//       return contributor
+//     }else if (item.is_contact_person===true && contributor.is_contact_person===true){
+//       // change item value to false because it can only be one contact person
+//       item.is_contact_person = false
+//       // patch contributor table without waiting for response
+//       patchContributor({
+//         contributor:{
+//           id: item.id ?? '',
+//           is_contact_person: item.is_contact_person
+//         } as PatchContributor,
+//         token
+//       })
+//       return item
+//     } else {
+//       return item
+//     }
+//   })
+//   // return updated contributors list
+//   return newList
+// }
 
 export default function useSoftwareContributors() {
   const {token} = useSession()
   const {software} = useSoftwareContext()
   const {showErrorMessage} = useSnackbar()
+  const {addContact} = useSoftwareContacts()
   const [contributors, setContributors] = useState<Contributor[]>([])
   const [loading, setLoading] = useState(true)
   const [loadedSoftware, setLoadedSoftware] = useState<string>('')
@@ -98,20 +102,20 @@ export default function useSoftwareContributors() {
       if (resp.status === 201) {
         // update contributor id
         contributor.id = resp.message
-
-        if (contributor.is_contact_person===true){
-          const newList = [
-            ...resetContactPersons(contributor,contributors,token),
-            contributor
-          ]
-          setContributors(newList)
-        }else {
-          const newList = [
-            ...contributors,
-            contributor
-          ]
-          setContributors(newList)
-        }
+        // TODO! remove contact person flags
+        // if (contributor.is_contact_person===true){
+        //   const newList = [
+        //     ...resetContactPersons(contributor,contributors,token),
+        //     contributor
+        //   ]
+        //   setContributors(newList)
+        // }else {
+        const newList = [
+          ...contributors,
+          contributor
+        ]
+        setContributors(newList)
+        // }
         setNotification({
           prio: 'assertive',
           text: `${contributor.given_names} added to contributors list.`
@@ -165,8 +169,12 @@ export default function useSoftwareContributors() {
       })
       // debugger
       if (resp.status === 200) {
-        const newList = resetContactPersons(contributor,contributors,token)
-        setContributors(newList)
+        // TODO! remove contact person flags
+        // const newList = resetContactPersons(contributor,contributors,token)
+        setContributors([
+          ...contributors,
+          contributor
+        ])
         setNotification(`${contributor.given_names} successfully updated.`)
       } else {
         showErrorMessage(`Failed to update contributor. ${resp.message}`)
@@ -244,6 +252,21 @@ export default function useSoftwareContributors() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[token,contributors,sortedContributors])
 
+  const addToContacts = useCallback(async(contributor:Contributor)=>{
+    // convert contributor to contact
+    const contact:ContactBase={
+      name: `${contributor.given_names} ${contributor.family_names}`,
+      description: `${contributor.role}, ${contributor.affiliation}`,
+      email: contributor.email_address,
+      telephone: null,
+      address: null,
+      avatar_id: contributor.avatar_id,
+    }
+    // use addContact hook from useSoftwareContacts
+    // it handles further
+    addContact(contact)
+  },[addContact])
+
   useEffect(() => {
     let abort = false
     const getContributors = async (software: string, token: string) => {
@@ -274,6 +297,7 @@ export default function useSoftwareContributors() {
     updateContributor,
     deleteContributor,
     sortedContributors,
-    setContributors
+    setContributors,
+    addToContacts
   }
 }

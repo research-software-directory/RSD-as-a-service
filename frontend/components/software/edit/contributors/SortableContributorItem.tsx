@@ -22,15 +22,16 @@ type SortableContributorItemProps = Readonly<{
   item: Contributor | TeamMember | Person,
   onEdit: () => void,
   onDelete: () => void,
+  onAddContact?: () => void,
 }>
 
-export default function SortableContributorItem({item, onEdit, onDelete}: SortableContributorItemProps) {
+export default function SortableContributorItem({item, onEdit, onDelete, onAddContact}: SortableContributorItemProps) {
   const smallScreen = useSmallScreen()
   const displayName = getDisplayName(item)
   const displayInitials = getDisplayInitials(item)
-  const primaryText = item.is_contact_person ?
-    <><span>{displayName}</span><span className="text-primary"> (contact person)</span></>
-    : displayName
+  // const primaryText = item.is_contact_person ?
+  //   <><span>{displayName}</span><span className="text-primary"> (contact person)</span></>
+  //   : displayName
 
   return (
     <SortableListItem
@@ -39,6 +40,7 @@ export default function SortableContributorItem({item, onEdit, onDelete}: Sortab
       item={item}
       secondaryAction={
         <SortableListItemActions
+          onAddContact={onAddContact}
           onEdit={onEdit}
           onDelete={onDelete}
         />
@@ -58,7 +60,7 @@ export default function SortableContributorItem({item, onEdit, onDelete}: Sortab
           />
         </ListItemAvatar>
       }
-      <ListItemText primary={primaryText} secondary={combineRoleAndAffiliation(item)} />
+      <ListItemText primary={displayName} secondary={combineRoleAndAffiliation(item)} />
     </SortableListItem>
   )
 }

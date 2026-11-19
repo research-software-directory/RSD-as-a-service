@@ -10,15 +10,34 @@ import EditIcon from '@mui/icons-material/Edit'
 import IconButton from '@mui/material/IconButton'
 import CategoryIcon from '@mui/icons-material/Category'
 import MiscellaneousServicesIcon from '@mui/icons-material/MiscellaneousServices'
+import AddCallIcon from '@mui/icons-material/AddCall'
 
 type SortableListItemActionsProps = Readonly<{
   onService?:()=>void
   onCategory?:()=>void
   onEdit?:()=>void,
   onDelete?:()=>void,
+  onAddContact?:()=>void
 }>
 
-export default function SortableListItemActions({onService,onCategory,onEdit,onDelete}:SortableListItemActionsProps){
+export default function SortableListItemActions({
+  onService,onCategory,onEdit,onDelete,onAddContact
+}:SortableListItemActionsProps){
+  function addContact() {
+    if (typeof onAddContact == 'function') {
+      return (
+        <IconButton
+          title="Add to contacts"
+          aria-label="add to contacts"
+          onClick={onAddContact}
+        >
+          <AddCallIcon />
+        </IconButton>
+      )
+    }
+    return null
+  }
+
   function serviceAction() {
     if (typeof onService == 'function') {
       return (
@@ -84,6 +103,7 @@ export default function SortableListItemActions({onService,onCategory,onEdit,onD
 
   return (
     <>
+      {addContact()}
       {serviceAction()}
       {editAction()}
       {categoryAction()}

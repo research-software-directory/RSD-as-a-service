@@ -19,6 +19,7 @@ import RelatedSoftwareForSoftware from '~/components/software/edit/related-softw
 import SoftwareHeritagePage from '~/components/software/edit/software-heritage'
 import SoftwareTestimonials from '~/components/software/edit/testimonials'
 import SoftwareRepositories from '~/components/software/edit/repositories'
+import SoftwareContacts from '~/components/software/edit/contacts'
 
 import {app} from '~/config/app'
 
@@ -55,6 +56,8 @@ export default async function EditSoftwarePageRouter({
       return <EditSoftwareContributors />
     case 'organisations':
       return <SoftwareOrganisations />
+    case 'contacts':
+      return <SoftwareContacts />
     case 'mentions':
       return <EditSoftwareMentionsPage />
     case 'testimonials':

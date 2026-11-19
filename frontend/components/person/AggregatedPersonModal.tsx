@@ -18,7 +18,7 @@ import {useSession} from '~/auth/AuthProvider'
 import {Person} from '~/types/Contributor'
 import useSmallScreen from '~/config/useSmallScreen'
 import ControlledTextField from '~/components/form/ControlledTextField'
-import ControlledSwitch from '~/components/form/ControlledSwitch'
+// import ControlledSwitch from '~/components/form/ControlledSwitch'
 import SubmitButtonWithListener from '~/components/form/SubmitButtonWithListener'
 import ControlledAutocomplete from '~/components/form/ControlledAutocomplete'
 import AvatarOptionsPerson, {RequiredAvatarProps} from '~/components/person/AvatarOptionsPerson'
@@ -218,12 +218,12 @@ export default function AggregatedPersonModal({
               helperTextMessage={config.affiliation.help}
               rules={config.affiliation.validation}
             />
-            <ControlledSwitch
+            {/* <ControlledSwitch
               name="is_contact_person"
               label={config.is_contact_person.label}
               control={control}
               defaultValue={false}
-            />
+            /> */}
             {isAdmin &&
               <ControlledTextField
                 control={control}

@@ -19,9 +19,10 @@ type SortableContributorsListProps = {
   onEdit: (pos: number) => void
   onDelete: (pos: number) => void
   onSorted: (members:Contributor[])=>void
+  onAddContact: (contact:Contributor) => void
 }
 
-export default function SortableContributorsList({contributors, onEdit, onDelete, onSorted}:SortableContributorsListProps) {
+export default function SortableContributorsList({contributors, onEdit, onDelete, onSorted, onAddContact}:SortableContributorsListProps) {
 
   if (contributors.length === 0) {
     return (
@@ -40,6 +41,7 @@ export default function SortableContributorsList({contributors, onEdit, onDelete
       item={item}
       onEdit={()=>onEdit(index)}
       onDelete={()=>onDelete(index)}
+      onAddContact={()=>onAddContact(item)}
     />
   }
 
