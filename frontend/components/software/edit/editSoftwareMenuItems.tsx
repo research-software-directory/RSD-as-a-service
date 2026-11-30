@@ -17,6 +17,7 @@ import DonutLargeIcon from '@mui/icons-material/DonutLarge'
 import ArticleIcon from '@mui/icons-material/Article'
 import Diversity3Icon from '@mui/icons-material/Diversity3'
 import CodeIcon from '@mui/icons-material/Code'
+import ContactMailIcon from '@mui/icons-material/ContactMail'
 import SoftwareHeritageIcon from './software-heritage/SoftwareHeritageIcon'
 
 import {RsdModuleName} from '~/config/rsdSettingsReducer'
@@ -34,7 +35,7 @@ export const defaultPageId = 'information'
 
 export type EditSoftwarePageId = 'information' | 'repositories' | 'links' | 'contributors' | 'organisations'| 'mentions' |
   'testimonials' | 'package-managers'|'software-heritage'|'communities'|'related-projects' | 'related-software' | 'maintainers'|
-  'services'
+  'contacts'
 
 
 export const editSoftwareMenuItems:EditSoftwareMenuItemsProps[] = [{
@@ -66,6 +67,12 @@ export const editSoftwareMenuItems:EditSoftwareMenuItemsProps[] = [{
   label: 'Organisations',
   icon: <BusinessIcon />,
   active: ({modules}:{modules:RsdModuleName[]}) => modules?.includes('organisations'),
+  status: ''
+},{
+  id: 'contacts',
+  label: 'Contacts',
+  icon: <ContactMailIcon />,
+  active: () => true,
   status: ''
 },{
   id: 'mentions',
@@ -115,12 +122,5 @@ export const editSoftwareMenuItems:EditSoftwareMenuItemsProps[] = [{
   icon: <PersonAddIcon />,
   active: () => true,
   status: ''
-},
-// {
-//   id: 'services',
-//   label: 'Background services',
-//   icon: <MiscellaneousServicesIcon />,
-//   active: () => true,
-//   status: ''
-// }
+}
 ]
