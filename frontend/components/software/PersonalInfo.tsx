@@ -22,7 +22,7 @@ export default function PersonalInfo({role, affiliation, orcid, children}:Person
       <div className="grid gap-1 pt-1">
         {role ? <div>{role}</div> : null}
         {affiliation ? <div>{affiliation}</div> : null}
-        {orcid ? <OrcidLink orcid={orcid} /> : null}
+        {orcid ? <div className="flex-1 flex"><OrcidLink orcid={orcid} /></div> : null}
         {children ?? null}
       </div>
     )
