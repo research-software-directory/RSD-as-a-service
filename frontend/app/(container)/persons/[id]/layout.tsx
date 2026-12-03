@@ -77,18 +77,20 @@ export default async function PersonPageLayout({
   // console.log('account...', account)
   // console.log('orcid...', orcid)
   // console.log('counts...',counts)
+  // console.log('publicProfile...',publicProfile)
   // console.groupEnd()
 
   return (
     <ProfileContextProvider
       software_cnt={counts.software_cnt}
       project_cnt={counts.project_cnt}
+      about_me={publicProfile.description}
     >
       {/* PROFILE METADATA */}
       <ProfileMetadata profile={publicProfile}/>
 
       {/* TABS */}
-      <ProfileTabs />
+      <ProfileTabs/>
 
       {/* TAB CONTENT */}
       <section className="flex md:min-h-[60rem] mb-12">

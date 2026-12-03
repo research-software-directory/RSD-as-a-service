@@ -24,7 +24,7 @@ export default function OrcidLink({orcid}:{orcid?:string|null}) {
       {/* 2. SVG hidden from screen readers since it's decorative */}
       <LogoOrcid
         aria-hidden="true"
-        className="max-w-[1.5rem]"
+        className="h-[1.25rem]"
       />
       {/* 3. Visible text for everyone */}
       <span className="text-sm">{orcid}</span>

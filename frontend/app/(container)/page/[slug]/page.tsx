@@ -51,7 +51,7 @@ export default async function CustomPage({params}:Readonly<{params: Promise<{slu
 
   // show page
   return (
-    <BaseSurfaceRounded className="lg:w-[64rem] lg:mx-auto mt-12 px-12 bg-base-100 rounded-lg">
+    <BaseSurfaceRounded className="xl:w-[64rem] xl:mx-auto mt-12 px-12 bg-base-100 rounded-lg">
       <ReactMarkdownWithSettings
         className='p-8'
         markdown={page?.props?.markdown ?? ''}

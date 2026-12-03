@@ -12,6 +12,7 @@ type ProfileContextProps={
     software_cnt: number,
     project_cnt: number,
   }
+  about_me: string | null
   setCount:(val:any)=>void
 }
 
@@ -19,8 +20,9 @@ type ProfileContextProps={
 const ProfileContext = createContext<ProfileContextProps>({
   count:{
     software_cnt:0,
-    project_cnt:0
+    project_cnt:0,
   },
+  about_me: null,
   setCount:()=>{}
 })
 
@@ -31,14 +33,14 @@ export function ProfileContextProvider(props:any){
     project_cnt: props?.project_cnt as number ?? 0
   })
   return <ProfileContext.Provider
-    value={{count,setCount}} // NOSONAR - this object should be refreshed on every render
+    value={{count,setCount,about_me:props?.about_me ?? null}} // NOSONAR - this object should be refreshed on every render
     {...props}
   />
 }
 
 // profile context hook
 export function useProfileContext(){
-  const {count,setCount} = useContext(ProfileContext)
+  const {about_me,count,setCount} = useContext(ProfileContext)
 
   const setSoftwareCnt = useCallback((cnt:number)=>{
     setCount((data:any)=>{
@@ -62,6 +64,7 @@ export function useProfileContext(){
 
   return {
     ...count,
+    about_me,
     setSoftwareCnt,
     setProjectCnt
   }

@@ -6,7 +6,7 @@
 const config = {
   description: {
     title: 'About me',
-    subtitle: 'Provide the content of about me page. It will be shown on you public profile page. If content is not provided about me page is hidden.',
+    subtitle: 'Provide the content of about me page. It will be shown on your public profile page. If content is not provided about me page is hidden.',
     validation: {
       minLength: {value: 16, message: 'Minimum length is 16'},
       maxLength: {value: 10000, message: 'Maximum length is 10.000'},

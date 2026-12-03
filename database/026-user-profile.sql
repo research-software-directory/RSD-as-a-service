@@ -118,6 +118,7 @@ CREATE FUNCTION public_user_profile() RETURNS TABLE (
 	orcid VARCHAR,
 	account UUID,
 	is_public BOOLEAN,
+	description VARCHAR(10000),
 	updated_at TIMESTAMPTZ
 ) LANGUAGE sql STABLE SECURITY DEFINER AS
 $$
@@ -132,6 +133,7 @@ SELECT
 	login_for_account.sub AS orcid,
 	user_profile.account,
 	user_profile.is_public,
+	user_profile.description,
 	user_profile.updated_at
 FROM
 	user_profile

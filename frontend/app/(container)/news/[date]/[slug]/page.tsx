@@ -102,7 +102,7 @@ export default async function NewsItemPage({
       <section className="w-full my-4">
         <NewsItemBreadcrumbs slug={[slug]} />
       </section>
-      <article className="flex-1 lg:w-[64rem] lg:mx-auto mb-12 p-8 bg-base-100 rounded-lg relative">
+      <article className="flex-1 xl:w-[64rem] xl:mx-auto mb-12 p-8 bg-base-100 rounded-lg relative">
         {/* ARTICLE HEADER */}
         <NewsItemHeader
           title={newsItem.title}
