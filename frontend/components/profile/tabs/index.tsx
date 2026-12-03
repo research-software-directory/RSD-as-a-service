@@ -21,12 +21,13 @@ const tabItems = Object.keys(profileTabItems) as ProfileTabKey[]
 export default function ProfileTabs() {
   const params = useParams()
   const {activeModules} = useRsdSettings()
-  const {software_cnt,project_cnt} = useProfileContext()
+  const {software_cnt,project_cnt,about_me} = useProfileContext()
 
   // console.group('ProfileTabs')
   // console.log('params...', params)
   // console.log('software_cnt...', software_cnt)
   // console.log('project_cnt...', project_cnt)
+  // console.log('about_me...', about_me)
   // console.groupEnd()
 
   // if only one module active we do not show tabs
@@ -58,7 +59,7 @@ export default function ProfileTabs() {
           const item = profileTabItems[key]
           const url = `/persons/${uuid}/${key}`
           // console.log('url...', url)
-          if (item.isVisible({isMaintainer:false,modules:activeModules})===true){
+          if (item.isVisible({isMaintainer:false,modules:activeModules,description:about_me})===true){
             return (
               <TabAsLink
                 key={key}
