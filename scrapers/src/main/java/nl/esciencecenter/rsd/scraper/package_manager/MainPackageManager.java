@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2023 - 2025 Ewan Cahen (Netherlands eScience Center) <e.cahen@esciencecenter.nl>
-// SPDX-FileCopyrightText: 2023 - 2025 Netherlands eScience Center
+// SPDX-FileCopyrightText: 2023 - 2026 Ewan Cahen (Netherlands eScience Center) <e.cahen@esciencecenter.nl>
+// SPDX-FileCopyrightText: 2023 - 2026 Netherlands eScience Center
 // SPDX-FileCopyrightText: 2025 Helmholtz Centre Potsdam - GFZ German Research Centre for Geosciences
 // SPDX-FileCopyrightText: 2025 Paula Stock (GFZ) <paula.stock@gfz.de>
 //
@@ -48,7 +48,7 @@ public class MainPackageManager {
 
 		PostgrestConnector postgrestConnector = new PostgrestConnector(Config.backendBaseUrl() + "/package_manager");
 		Collection<BasicPackageManagerData> downloadsToScrape = postgrestConnector.oldestDownloadCounts(10);
-		Collection<BasicPackageManagerData> revDepsToScrape = postgrestConnector.oldestReverseDependencyCounts(10);
+		// Collection<BasicPackageManagerData> revDepsToScrape = postgrestConnector.oldestReverseDependencyCounts(10);
 		Collection<Callable<Void>> tasks = new ArrayList<>();
 		ZonedDateTime scrapedAt = ZonedDateTime.now();
 		for (BasicPackageManagerData basicData : downloadsToScrape) {
@@ -58,13 +58,13 @@ public class MainPackageManager {
 			};
 			tasks.add(task);
 		}
-		for (BasicPackageManagerData basicData : revDepsToScrape) {
-			Callable<Void> task = () -> {
-				scrapeReverseDependencies(basicData, postgrestConnector, scrapedAt);
-				return null;
-			};
-			tasks.add(task);
-		}
+		// for (BasicPackageManagerData basicData : revDepsToScrape) {
+		// 	Callable<Void> task = () -> {
+		// 		scrapeReverseDependencies(basicData, postgrestConnector, scrapedAt);
+		// 		return null;
+		// 	};
+		// 	tasks.add(task);
+		// }
 
 		try (ExecutorService executorService = Executors.newCachedThreadPool()) {
 			List<Future<Void>> completedTasks = executorService.invokeAll(tasks);

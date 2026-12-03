@@ -220,15 +220,6 @@ public class Config {
 		return getOptionalEnv("API_CREDENTIALS_GITLAB");
 	}
 
-	/**
-	 * Get the IO key for libraries.io.
-	 *
-	 * @return the IO key for libraries.io (default unset).
-	 */
-	public static Optional<String> librariesIoKey() {
-		return getOptionalEnv("LIBRARIES_IO_ACCESS_TOKEN");
-	}
-
 	public static boolean isNassaScraperEnabled() {
 		return "true".equals(System.getenv("ENABLE_NASSA_SCRAPER"));
 	}

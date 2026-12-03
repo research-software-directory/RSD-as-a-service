@@ -2,9 +2,10 @@
 // SPDX-FileCopyrightText: 2022 - 2023 dv4all
 // SPDX-FileCopyrightText: 2023 Dusan Mijatovic (dv4all) (dv4all)
 // SPDX-FileCopyrightText: 2024 - 2025 Dusan Mijatovic (Netherlands eScience Center)
-// SPDX-FileCopyrightText: 2024 - 2025 Netherlands eScience Center
+// SPDX-FileCopyrightText: 2024 - 2026 Netherlands eScience Center
 // SPDX-FileCopyrightText: 2025 Helmholtz Centre Potsdam - GFZ German Research Centre for Geosciences
 // SPDX-FileCopyrightText: 2025 Paula Stock (GFZ) <paula.stock@gfz.de>
+// SPDX-FileCopyrightText: 2026 Ewan Cahen (Netherlands eScience Center) <e.cahen@esciencecenter.nl>
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -22,7 +23,7 @@ export const packageManagerSettings = {
     name: 'Anaconda',
     icon: '/images/anaconda-logo-96.svg',
     hostname: ['anaconda.org'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   bioconductor: {
     name: 'Bioconductor',
@@ -34,13 +35,13 @@ export const packageManagerSettings = {
     name: 'CRAN',
     icon: '/images/cran-r-logo.svg',
     hostname: ['cran.r-project.org'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   crates: {
     name: 'Crates.io',
     icon: '/images/rust-cargo-logo.png',
     hostname: ['crates.io'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   chocolatey: {
     name: 'Chocolatey',
@@ -91,7 +92,7 @@ export const packageManagerSettings = {
     name: 'Golang',
     icon: '/images/go-logo-blue.svg',
     hostname: ['pkg.go.dev'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   julia: {
     name: 'Julia',
@@ -103,13 +104,13 @@ export const packageManagerSettings = {
     name: 'Maven',
     icon: '/images/apache-maven-logo.svg',
     hostname: ['mvnrepository.com'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   npm: {
     name: 'NPM',
     icon: '/images/npm-logo-64.png',
     hostname: ['www.npmjs.com', 'npmjs.com'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   pixi: {
     name: 'Pixi',
@@ -121,13 +122,13 @@ export const packageManagerSettings = {
     name: 'PyPi',
     icon: '/images/pypi-logo.svg',
     hostname: ['pypi.org'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   sonatype: {
     name: 'Sonatype',
     icon: '/images/sonatype-logo.svg',
     hostname: ['central.sonatype.com'],
-    services: ['reverse_dependency_count']
+    services: []
   },
   snapcraft: {
     name: 'Snapcraft',
