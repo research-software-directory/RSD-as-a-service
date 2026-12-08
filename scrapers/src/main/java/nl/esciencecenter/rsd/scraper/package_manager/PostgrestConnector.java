@@ -28,16 +28,7 @@ public class PostgrestConnector {
 		PackageManagerType.julia,
 		PackageManagerType.pixi
 	);
-	private static final Collection<PackageManagerType> reverseDependencyEnabledPackageManagers = List.of(
-		PackageManagerType.anaconda,
-		PackageManagerType.cran,
-		PackageManagerType.crates,
-		PackageManagerType.golang,
-		PackageManagerType.maven,
-		PackageManagerType.npm,
-		PackageManagerType.pypi,
-		PackageManagerType.sonatype
-	);
+	private static final Collection<PackageManagerType> reverseDependencyEnabledPackageManagers = List.of();
 
 	private final String backendUrl;
 
@@ -80,6 +71,10 @@ public class PostgrestConnector {
 	}
 
 	private static String joinPackageManagersAsFilter(Collection<PackageManagerType> packageManagerTypes) {
+		if (packageManagerTypes.isEmpty()) {
+			throw new IllegalArgumentException("At least one package manager type is required");
+		}
+
 		StringJoiner packageManagerJoiner = new StringJoiner(",", "or=(", ")");
 
 		for (PackageManagerType packageManagerType : packageManagerTypes) {
