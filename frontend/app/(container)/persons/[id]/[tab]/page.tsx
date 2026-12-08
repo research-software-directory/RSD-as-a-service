@@ -6,6 +6,7 @@ import {parsePersonId} from '~/components/profile/apiProfile'
 import ProfileSoftware from '~/components/profile/software'
 import {ProfileTabKey} from '~/components/profile/tabs/ProfileTabItems'
 import ProfileProjects from '~/components/profile/projects'
+import AboutMePage from '~/components/profile/about_me'
 
 export default async function PersonPages({
   params,
@@ -57,6 +58,8 @@ export default async function PersonPages({
           token={token}
         />
       )
+    case 'about_me':
+      return <AboutMePage />
     default:
       return notFound()
   }
