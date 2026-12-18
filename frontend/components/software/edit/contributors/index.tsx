@@ -46,7 +46,7 @@ export default function EditSoftwareContributors() {
   const {
     loading,contributors,notification,
     addContributor,updateContributor,deleteContributor,
-    sortedContributors, setContributors
+    sortedContributors, setContributors,addToContacts
   } = useSoftwareContributors()
   const [modal, setModal] = useState<ModalStates<EditContributorModal>>({
     edit: {
@@ -202,6 +202,7 @@ export default function EditSoftwareContributors() {
             onEdit={onEditContributor}
             onDelete={onDeleteContributor}
             onSorted={sortedContributors}
+            onAddContact={addToContacts}
           />
         </section>
         <section

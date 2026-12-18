@@ -36,6 +36,7 @@ export default function ControlledImageInput({name,logo_b64,logo_id,setValue}:Im
   const {token} = useSession()
   const {showWarningMessage,showErrorMessage} = useSnackbar()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const displayInitials = name?.split(' ')?.map(i => i[0]).join('') ?? ''
 
   async function onFileUpload(e: ChangeEvent<HTMLInputElement> | {target: {files: FileList | Blob[]}} | undefined): Promise<void> {
     if (e === undefined) {
@@ -103,7 +104,7 @@ export default function ControlledImageInput({name,logo_b64,logo_id,setValue}:Im
           }}
           variant="square"
         >
-          {name ? name.slice(0,3) : ''}
+          {displayInitials}
         </Avatar>
       </ImageDropZone>
       <ImageInput
